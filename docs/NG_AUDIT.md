@@ -47,8 +47,12 @@ are not hashed again. A layer with an odd count repeats its last node, a parent 
 SHA-256 of the two child digests as bytes, and an empty tree has root `sha256(b"")`.
 A proof is a list of `{"side": "left"|"right", "hash": ...}` steps, where `side`
 says where the sibling sits. `verify_merkle_proof` also accepts the key `position`,
-the name the server uses. Roots from servers that hashed each leaf again before the
-first layer will not match. `tests/test_ng/test_merkle_vector.py` holds a test vector
+the name servers used before version 2 of the tree. The server says which tree it
+used in a `merkle` field. It is on each published round and on the checkpoint and
+proof answers. Version 2 is this tree and can be checked with `crowdgpt.ng.protocol`.
+Rounds with `merkle: 1`, or with no field from older servers, hashed each leaf again
+before the first layer. Only the server's `orchestrator/records.py` can check those.
+`tests/test_ng/test_merkle_vector.py` holds a test vector
 (leaves `sha256(b"a")`, `sha256(b"b")`, `sha256(b"c")`) that the server can share.
 
 `public_rounds.jsonl` is copied into the HF
